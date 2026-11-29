@@ -746,5 +746,10 @@
     "date": "2026-11-28",
     "title": "AIが書いたゲーム記事から内部メモを除く校閲方法",
     "draft": "drafts/2026-11-28-ai-game-article-proofreading-tips.json"
+  },
+  {
+    "date": "2026-11-29",
+    "title": "小説を漫画化するときのコマごとの登場人物管理",
+    "draft": "drafts/2026-11-29-manga-character-management-by-frame.json"
   }
 ]
