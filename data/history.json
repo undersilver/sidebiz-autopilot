@@ -756,5 +756,10 @@
     "date": "2026-11-30",
     "title": "月間記事を電子書籍へまとめるときの重複整理",
     "draft": "drafts/2026-11-30-ebook-reorganization-ai-guide.json"
+  },
+  {
+    "date": "2026-12-01",
+    "title": "ゲームの攻撃モーションで武器の左右が入れ替わる問題",
+    "draft": "drafts/2026-12-01-ai-weapon-consistency-guide.json"
   }
 ]
