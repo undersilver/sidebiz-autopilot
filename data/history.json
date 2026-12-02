@@ -761,5 +761,10 @@
     "date": "2026-12-01",
     "title": "ゲームの攻撃モーションで武器の左右が入れ替わる問題",
     "draft": "drafts/2026-12-01-ai-weapon-consistency-guide.json"
+  },
+  {
+    "date": "2026-12-03",
+    "title": "小説の長い説明を漫画の1ページへ圧縮する方法",
+    "draft": "drafts/2026-12-03-2026-12-03-fallback.json"
   }
 ]
