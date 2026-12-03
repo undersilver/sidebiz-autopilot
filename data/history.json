@@ -766,5 +766,10 @@
     "date": "2026-12-03",
     "title": "小説の長い説明を漫画の1ページへ圧縮する方法",
     "draft": "drafts/2026-12-03-2026-12-03-fallback.json"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "ゲームの距離システムを画面で分かりやすく伝える方法",
+    "draft": "drafts/2026-12-04-game-distance-ui-design.json"
   }
 ]
