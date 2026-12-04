@@ -1,0 +1,56 @@
+{
+  "title": "GitHub Pagesでゲーム開発記録サイトを無料公開する方法：初心者向け完全ガイド",
+  "slug": "github-pages-game-dev-log",
+  "category": "プログラミング",
+  "summary": "GitHub Pagesを活用して、自分のゲーム開発記録サイトを無料で公開する方法を解説。リポジトリ作成からGitHub Actionsを使った自動デプロイまで、初心者でも迷わない手順を紹介します。",
+  "article_markdown": "## はじめに\nゲーム開発をしていると、自分の進捗を記録したり、作品を公開する場所が欲しくなりますよね。しかし、サーバー代やドメイン代を考えると二の足を踏んでしまう方も多いはずです。そこで今回は、無料で利用でき、かつプログラミングの学習にもなる「GitHub Pages」を使った公開方法を解説します。\n\n## GitHub Pagesとは何か\nGitHub Pagesは、GitHubのリポジトリに保存したHTMLやCSSなどのファイルを、そのままWebサイトとして公開できるサービスです。最大のメリットは「完全に無料」であること。また、バージョン管理システムであるGitと連携しているため、開発の進捗と公開をスムーズに行えるのが特徴です。\n\n## リポジトリを作成して準備する\nまずはGitHubにログインし、新しいリポジトリを作成しましょう。リポジトリ名は「username.github.io」という形式にするのが基本です。これだけで、GitHub側が自動的にWebサイトとして認識してくれます。作成したら、ローカル環境で「index.html」ファイルを作成し、簡単な挨拶文を書いてコミット・プッシュしてみましょう。\n\n## GitHub Actionsで自動公開の仕組みを作る\n毎回手動でファイルをアップロードするのは面倒です。そこで「GitHub Actions」を使います。リポジトリの「Actions」タブから「Static Web Pages」を選択し、設定ファイルを生成します。これにより、コードをプッシュするたびに自動でWebサイトが更新されるようになります。これがプログラミングの現場でも使われる「CI/CD」の第一歩です。\n\n## 失敗しないためのポイントと改善例\n初心者がよく陥る失敗は「パスの指定ミス」です。画像やCSSファイルを読み込む際、絶対パスではなく相対パスを使うように意識しましょう。また、公開したサイトが反映されない場合は、ブラウザのキャッシュをクリアするか、GitHubのActionsタブで処理が正常に完了しているかを確認してください。改善を繰り返すことで、自分だけのポートフォリオサイトが完成します。\n\n## まとめ\nGitHub Pagesを使えば、コストをかけずに自分の開発記録を世界中に発信できます。最初は難しく感じるかもしれませんが、一度仕組みを作ってしまえば非常に快適です。まずは簡単な自己紹介ページから始めて、開発したゲームのスクリーンショットやプレイ動画を載せていきましょう。",
+  "social_post": "ゲーム開発の記録、どこで公開していますか？GitHub Pagesなら無料で簡単にサイトが作れます！初心者でも安心のGitHub Actionsを使った自動公開の手順をまとめました。 #ゲーム開発 #GitHub #プログラミング初心者",
+  "short_video_script": "GitHub Pagesでゲーム開発記録サイトを作ろう！1. リポジトリを作成、2. HTMLをプッシュ、3. Actionsで自動公開！たったこれだけで、あなたの開発記録が世界へ。詳細は記事をチェック！",
+  "thumbnail_prompt": "A clean, modern illustration of a computer screen showing code on the left and a game website on the right, with a GitHub logo floating in the background, professional tech blog style, high resolution.",
+  "pikoron_tips": [
+    {
+      "after_heading": "GitHub Actionsで自動公開の仕組みを作る",
+      "message": "GitHub Actionsを使うと、コードをプッシュするだけでサイトが自動更新されます。手動アップロードの手間が省けるだけでなく、開発の現場でも使われる便利なスキルが身につきますよ。"
+    }
+  ],
+  "human_checks": [
+    {
+      "type": "事実",
+      "item": "GitHub Pagesの無料利用条件とリポジトリ名の命名規則の正確性",
+      "risk": "低"
+    },
+    {
+      "type": "権利",
+      "item": "GitHubのロゴや名称の利用がガイドラインに沿っているか",
+      "risk": "低"
+    }
+  ],
+  "sources_needed": [],
+  "affiliate_candidates": [],
+  "quality_score": 95,
+  "estimated_review_minutes": 5,
+  "_validation": {
+    "status": "pass",
+    "score": 95,
+    "issues": [
+      {
+        "severity": "low",
+        "category": "content",
+        "detail": "The article is high quality, but the 'human_checks' and 'quality_score' fields inside the input JSON suggest internal metadata that should be stripped before final publication."
+      }
+    ],
+    "rewrite_instructions": [
+      "Ensure that internal metadata fields like 'human_checks', 'sources_needed', 'affiliate_candidates', 'quality_score', and 'estimated_review_minutes' are removed from the final production output."
+    ],
+    "publishable": true
+  },
+  "_meta": {
+    "created_at": "2026-12-04T19:55:17.527323+09:00",
+    "seed": {
+      "title": "GitHub Pagesでゲーム開発記録サイトを無料公開する方法",
+      "category": "プログラミング",
+      "original_angle": "リポジトリ作成からActions公開までを初心者向けに整理する"
+    },
+    "status": "review"
+  }
+}
