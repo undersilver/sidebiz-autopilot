@@ -776,5 +776,10 @@
     "date": "2026-12-04",
     "title": "GitHub Pagesでゲーム開発記録サイトを無料公開する方法",
     "draft": "drafts/2026-12-04-github-pages-game-dev-log.json"
+  },
+  {
+    "date": "2026-12-05",
+    "title": "宝箱限定装備に特別感を持たせる組み合わせ効果",
+    "draft": "drafts/2026-12-05-treasure-chest-gear-design-tips.json"
   }
 ]
