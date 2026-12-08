@@ -1,0 +1,49 @@
+{
+  "title": "GitHub Actionsが赤く光ったら？失敗原因を最短で見つける手順",
+  "slug": "github-actions-debugging-guide",
+  "category": "プログラミング",
+  "summary": "GitHub Actionsの実行が失敗した際、どこを見れば解決できるのか。赤いエラー画面から失敗箇所を特定し、ログを読み解くための具体的な手順を解説します。",
+  "article_markdown": "## GitHub Actionsの失敗は怖くない\nGitHub Actionsで開発を自動化していると、時折ワークフローが赤く表示され、失敗することがあります。初心者にとって、ずらりと並んだログは難解に見えるかもしれません。しかし、失敗には必ず原因があり、読み解く順番さえ知っていれば、数分で解決できることがほとんどです。\n\n## 失敗した工程を特定する\nワークフローが失敗すると、GitHubの「Actions」タブに赤いバツ印が表示されます。まずは該当する実行履歴をクリックし、左側のサイドバーを確認してください。ここにはワークフロー内の各ステップ（ジョブ）がリスト化されています。\n\n赤いアイコンが付いているステップが、失敗した直接の原因です。まずは全体を眺めるのではなく、この「赤くなっているステップ」に注目しましょう。成功しているステップは無視して構いません。\n\n## ログの「下から」読む理由\n失敗したステップをクリックすると、詳細なログが表示されます。ここで重要なのは、ログを上から順に読むのではなく「下から」読むことです。\n\nプログラムのエラーは、多くの場合、処理の最後に「何が原因で停止したか」という結論が出力されるからです。ログの末尾数行には、以下のようなヒントが隠れています。\n- `Error: ...` で始まる具体的なエラー内容\n- `Exit code 1` などの終了コード\n- 依存関係の欠如や権限エラーを示すメッセージ\n\n## 具体的な失敗例と解決のヒント\n例えば、Node.jsのプロジェクトでよくある失敗は「パッケージのインストール失敗」です。ログの末尾に `npm ERR!` とあれば、ネットワークの問題か、package.jsonの記述ミスが疑われます。\n\nまた、AIを使った自動生成スクリプトの場合、環境変数の設定漏れが原因で `KeyError` や `Unauthorized` が出ることがあります。この場合、GitHubの「Settings」＞「Secrets and variables」で設定したキーが正しいか、名前が一致しているかを確認してください。\n\n## 修正と再試行のサイクル\n原因を特定してコードや設定を修正したら、GitHubにプッシュ（またはプルリクエストを更新）するだけで自動的に再実行されます。もし修正内容に確信が持てない場合は、ワークフローファイル（.github/workflows/xxx.yml）に小さな変更を加え、特定のステップだけをテストするような工夫も有効です。\n\n失敗はエラーを学ぶ絶好の機会です。赤いログを恐れず、まずは「どのステップで何が起きたのか」を一つずつ確認する習慣をつけましょう。",
+  "social_post": "GitHub Actionsで赤いエラーが出ると焦りますよね。でも大丈夫、解決のコツは「赤くなったステップ」を探し、「ログの末尾」から読むことだけです。初心者向けに原因特定の手順をまとめました！ #GitHubActions #プログラミング #初心者",
+  "short_video_script": "GitHub Actionsが赤くなったら？①Actionsタブで赤いバツを探す。②失敗したステップをクリック。③ログは一番下から読む！これだけで解決率がグッと上がります。ぜひ試してみてね。",
+  "thumbnail_prompt": "A clean, modern illustration of a computer screen showing GitHub Actions interface with a red failed workflow icon, professional developer workspace aesthetic, high quality, minimalist design.",
+  "pikoron_tips": [
+    {
+      "after_heading": "ログの「下から」読む理由",
+      "message": "ログの最後には、エラーの結論が書かれていることが多いです。上から全て読もうとせず、まずは一番下の数行に注目して、何が起きたのかのヒントを探しましょう。"
+    }
+  ],
+  "human_checks": [
+    {
+      "type": "事実",
+      "item": "GitHub Actionsのログ構造とエラー確認手順の正確性",
+      "risk": "低"
+    }
+  ],
+  "sources_needed": [],
+  "affiliate_candidates": [],
+  "quality_score": 95,
+  "estimated_review_minutes": 5,
+  "_validation": {
+    "status": "pass",
+    "score": 95,
+    "issues": [
+      {
+        "severity": "low",
+        "category": "content",
+        "detail": "The article is well-structured and meets all criteria. The score is slightly below 100 due to the minor potential for adding a concluding summary or a 'next steps' section to further enhance reader engagement."
+      }
+    ],
+    "rewrite_instructions": [],
+    "publishable": true
+  },
+  "_meta": {
+    "created_at": "2026-12-08T16:25:40.691329+09:00",
+    "seed": {
+      "title": "初心者がGitHub Actionsの失敗原因を見つける方法",
+      "category": "プログラミング",
+      "original_angle": "赤い実行結果から失敗した工程とメッセージを読む順番を説明する"
+    },
+    "status": "review"
+  }
+}

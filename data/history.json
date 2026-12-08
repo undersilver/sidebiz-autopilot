@@ -791,5 +791,10 @@
     "date": "2026-12-07",
     "title": "敵キャラクターを5つの役割に分類する設計法",
     "draft": "drafts/2026-12-07-enemy-role-design-5-types.json"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "初心者がGitHub Actionsの失敗原因を見つける方法",
+    "draft": "drafts/2026-12-08-github-actions-debugging-guide.json"
   }
 ]
