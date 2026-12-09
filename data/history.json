@@ -796,5 +796,10 @@
     "date": "2026-12-08",
     "title": "初心者がGitHub Actionsの失敗原因を見つける方法",
     "draft": "drafts/2026-12-08-github-actions-debugging-guide.json"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "小説を漫画化するときに全ページへ同じ人物が出る問題",
+    "draft": "drafts/2026-12-09-novel-to-manga-character-control.json"
   }
 ]
