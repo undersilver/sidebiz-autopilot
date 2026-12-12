@@ -811,5 +811,10 @@
     "date": "2026-12-11",
     "title": "ローグライクの武器と防具を階層ごとに強くする方法",
     "draft": "drafts/2026-12-11-2026-12-11-fallback.json"
+  },
+  {
+    "date": "2026-12-12",
+    "title": "力士を主人公にしたローグライクの戦闘設計",
+    "draft": "drafts/2026-12-12-sumo-roguelike-combat-design.json"
   }
 ]
