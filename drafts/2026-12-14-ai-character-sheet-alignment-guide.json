@@ -1,0 +1,51 @@
+{
+  "title": "AI生成でキャラクターの九面図が崩れる？「方向指定」を劇的に改善するプロンプト術",
+  "slug": "ai-character-sheet-alignment-guide",
+  "category": "AI活用",
+  "summary": "AIでキャラクターの九面図を作成する際、顔や体の向きが安定しない悩みを解決。プロンプトの記述順序と具体的なキーワード指定で、一貫性のあるキャラクターデザインを実現する方法を解説します。",
+  "article_markdown": "## なぜAIで描く九面図は崩れてしまうのか\nゲームや漫画の制作において、キャラクターの全体像を把握するために欠かせないのが「九面図（キャラクターシート）」です。しかし、画像生成AIで生成すると、正面、横、後ろの向きが混ざったり、パーツの形状が微妙に異なってしまうことがよくあります。\n\n主な原因は、AIが「キャラクターの全体像」を一つの画面に収めようとする際、各視点の独立性が保たれていないことにあります。特に、プロンプトで「キャラクターの全身図」とだけ指示すると、AIはそれぞれの視点を個別の独立した要素としてではなく、一つの絵として合成しようとしてしまうのです。\n\n## 改善前：崩れやすいプロンプトの例\n以下のようなプロンプトは、AIが混乱しやすく、向きが崩れる代表例です。\n\n> 「Character sheet of a hero, front view, side view, back view, full body, white background」\n\nこの指示では、AIは「どの視点がどこにあるべきか」という配置のルールを理解できません。結果として、横向きの顔が正面を向いたり、後ろ姿の髪型が正面と全く別物になったりします。\n\n## 改善後：方向指定を明確にするプロンプト術\n向きの崩れを防ぐための鍵は、「視点の配置ルール」を明示することです。以下のポイントを意識したプロンプトに変更してみましょう。\n\n**改善プロンプト例：**\n> 「A character sheet of a hero, arranged in a row: [front view on the left], [side view in the center], [back view on the right], full body, white background, high quality, consistent character design」\n\nポイントは、`arranged in a row`（横一列に配置）と、それぞれの視点に`on the left/center/right`（左・中央・右）という位置関係を付与することです。これにより、AIは視点ごとの役割を認識しやすくなります。\n\n## 具体的な検証と調整の手順\n実際に生成してもうまくいかない場合は、以下の手順で調整を行います。\n\n1. **構図の固定**: `white background`（白背景）を指定し、複雑な背景によるノイズを減らします。\n2. **一貫性のキーワード**: `consistent character design`や`same character`といったキーワードを強調します。\n3. **視点の分離**: それでも崩れる場合は、一度に3視点を出そうとせず、まずは正面と横、あるいは正面と後ろといった2視点に絞って生成し、その後で合成するアプローチも有効です。\n\n## 失敗しないためのチェックポイント\n生成された画像を確認する際は、以下の3点に注目してください。\n- **目線の高さ**: 正面と横向きで目の位置が極端にずれていないか。\n- **パーツの共通性**: 髪飾りや服の模様が、視点が変わっても同じ位置にあるか。\n- **シルエットの整合性**: 後ろ姿のシルエットが、正面の体型と矛盾していないか。\n\nこれらが崩れている場合は、プロンプトの最初の方に「consistent character」という単語を配置し、AIの優先度を高めてみてください。少しの記述変更で、制作の効率は劇的に向上します。",
+  "social_post": "【AI活用術】キャラクターの九面図が崩れる原因は「配置の指示不足」かもしれません。プロンプトに「左・中央・右」の配置ルールを書き加えるだけで、一貫性が劇的に改善します！詳細なプロンプトの書き方を解説しました。",
+  "short_video_script": "「キャラクターの九面図、向きがバラバラで困っていませんか？原因はAIへの配置指示不足かも。プロンプトに『front view on the left』のように位置を指定するだけで、驚くほど安定します。試してみてね！」",
+  "thumbnail_prompt": "A professional digital art style character sheet showing a character from three angles: front, side, and back, clean white background, high-quality, detailed character design, cinematic lighting, 8k resolution.",
+  "pikoron_tips": [
+    {
+      "after_heading": "改善後：方向指定を明確にするプロンプト術",
+      "message": "視点を列挙するだけでなく、「左・中央・右」といった具体的な配置場所をプロンプトで指定するのがコツです。AIに空間的なルールを教えることで、一貫性が飛躍的に高まります。"
+    }
+  ],
+  "human_checks": [
+    {
+      "type": "表現",
+      "item": "プロンプトの具体例が初心者にも分かりやすく記述されているか",
+      "risk": "低"
+    }
+  ],
+  "sources_needed": [],
+  "affiliate_candidates": [],
+  "quality_score": 95,
+  "estimated_review_minutes": 5,
+  "_validation": {
+    "status": "pass",
+    "score": 95,
+    "issues": [
+      {
+        "severity": "low",
+        "category": "内容",
+        "detail": "「九面図」という用語は一般的に「三面図」を指すことが多く、九面図という言葉自体がAI生成の文脈で一般的ではないため、読者に誤解を与える可能性があります。"
+      }
+    ],
+    "rewrite_instructions": [
+      "タイトルや本文中の「九面図」を「三面図（キャラクターシート）」に修正することを推奨します。"
+    ],
+    "publishable": true
+  },
+  "_meta": {
+    "created_at": "2026-12-14T18:50:18.115793+09:00",
+    "seed": {
+      "title": "ゲーム用キャラクター九面図で向きが崩れる原因",
+      "category": "AI活用",
+      "original_angle": "画像生成AIへの方向指定を改善前後で比較する"
+    },
+    "status": "review"
+  }
+}
