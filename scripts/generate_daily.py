@@ -20,12 +20,41 @@ def now_local() -> datetime:
     return datetime.now(ZoneInfo(SETTINGS.get("timezone", "Asia/Tokyo")))
 
 
-def choose_seed() -> dict:
-    history_file = ROOT / "data/history.json"
+def topic_key(title: str) -> str:
+    return " ".join(title.split()).casefold()
+
+
+def covered_topic_keys(root: Path) -> set[str]:
+    history_file = root / "data/history.json"
     history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
-    used = {item.get("title") for item in history[-30:]}
-    candidates = [seed for seed in SEEDS if seed["title"] not in used] or SEEDS
-    return random.choice(candidates)
+    covered = {
+        topic_key(row["title"])
+        for row in history
+        if row.get("title")
+        and row.get("outcome") != "generation_failed"
+        and not (row.get("outcome") is None and Path(row.get("draft", "")).stem.endswith("-fallback"))
+    }
+
+    # Published drafts also cover older topics outside the legacy history limit,
+    # and failures that were later revised and approved.
+    for path in (root / "drafts").glob("*.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        meta = data.get("_meta") or {}
+        if meta.get("status") != "published":
+            continue
+        title = (meta.get("seed") or {}).get("title")
+        if title:
+            covered.add(topic_key(title))
+    return covered
+
+
+def choose_seed() -> dict | None:
+    covered = covered_topic_keys(ROOT)
+    candidates = [seed for seed in SEEDS if topic_key(seed["title"]) not in covered]
+    return random.choice(candidates) if candidates else None
 
 
 def call_model(messages: list[dict], temperature: float = 0.4, max_tokens: int = 4000) -> dict:
@@ -265,7 +294,7 @@ def fallback(seed: dict, error: Exception) -> dict:
     }
 
 
-def save_draft(data: dict, seed: dict) -> Path:
+def save_draft(data: dict, seed: dict, *, generation_failed: bool = False) -> Path:
     now = now_local()
     today = now.strftime("%Y-%m-%d")
     maximum_review = int(SETTINGS.get("max_review_minutes", 10))
@@ -289,8 +318,13 @@ def save_draft(data: dict, seed: dict) -> Path:
     history_file = ROOT / "data/history.json"
     history_file.parent.mkdir(exist_ok=True)
     history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
-    history.append({"date": today, "title": seed["title"], "draft": str(path.relative_to(ROOT))})
-    history_file.write_text(json.dumps(history[-365:], ensure_ascii=False, indent=2), encoding="utf-8")
+    history.append({
+        "date": today,
+        "title": seed["title"],
+        "draft": str(path.relative_to(ROOT)),
+        "outcome": "generation_failed" if generation_failed else "draft_created",
+    })
+    history_file.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
 
@@ -399,6 +433,11 @@ def create_issue(data: dict, draft_path: Path) -> None:
 
 def main() -> None:
     seed = choose_seed()
+    if seed is None:
+        print("未使用のテーマがないため、新規下書き・確認Issueの作成を見送ります。")
+        return
+
+    generation_failed = False
     try:
         draft = call_model(
             [
@@ -413,9 +452,10 @@ def main() -> None:
         draft["_validation"] = validation
     except Exception as exc:
         print(f"生成または校閲失敗: {exc}")
+        generation_failed = True
         draft = fallback(seed, exc)
 
-    draft_path = save_draft(draft, seed)
+    draft_path = save_draft(draft, seed, generation_failed=generation_failed)
     create_issue(draft, draft_path)
     print(f"作成完了: {draft_path}")
 
